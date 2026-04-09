@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公共留言板网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            padding: 30px 15px;
+        }
+
+        .box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            resize: none;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            background: #409eff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #338eef;
+        }
+
+        .list {
+            margin-top: 30px;
+        }
+
+        .item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 4px solid #409eff;
+        }
+
+        .time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>📝 公共信息提交网站</h2>
+        <textarea id="content" placeholder="在这里输入你想发布的文字/信息..."></textarea>
+        <button onclick="submitMsg()">提交信息</button>
+
+        <div class="list" id="msgList"></div>
+    </div>
+
+    <script>
+        // 读取本地保存的留言
+        let msgList = JSON.parse(localStorage.getItem('msgList')) || [];
+
+        // 页面加载时显示所有留言
+        showMsg();
+
+        // 提交信息
+        function submitMsg() {
+            let content = document.getElementById('content').value.trim();
+            if (!content) {
+                alert("请输入内容！");
+                return;
+            }
+
+            // 时间
+            let time = new Date().toLocaleString();
+
+            // 加入数组
+            msgList.unshift({
+                content: content,
+                time: time
+            });
+
+            // 保存到本地
+            localStorage.setItem('msgList', JSON.stringify(msgList));
+
+            // 刷新显示
+            showMsg();
+            document.getElementById('content').value = '';
+        }
+
+        // 显示所有信息
+        function showMsg() {
+            let html = '';
+            msgList.forEach(item => {
+                html += `
+                <div class="item">
+                    <div>${item.content}</div>
+                    <div class="time">${item.time}</div>
+                </div>
+                `;
+            });
+            document.getElementById('msgList').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
